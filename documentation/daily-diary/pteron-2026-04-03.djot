@@ -1,0 +1,30 @@
+# Pteron Module Ideas
+
+Martin Nordberg - 2026-04-03
+
+Programming languages have mostly left behind the Java idea of deeply nested universally unique
+package names and use file-based modules instead. Below is a brain-stormed idea of what a
+Pteron module would look like.
+
+
+# Module `example/mymodule`
+
+## `Imports`
+
+| `type MyType` | `example/myothermodule` |
+| `function doStuff as doTheStuff` | `sample/goodstuff` |
+| `function doMoreStuff` | `sample/goodstuff` |
+
+## `Exports`
+
+### `function calcSomething: (x:Float64) -> Float64`
+
+This function calculates something, obviously.
+
+## `Internals`
+
+`calcSomething = (x) -> x * x`
+
+## `Examples`
+
+## `Counter-Examples`

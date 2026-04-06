@@ -1,0 +1,43 @@
+# "Pteron"
+
+Martin Nordberg - 2026-04-02
+
+What's with the name?
+
+* *"Pteron"* is ancient Greek for "wing".
+  My idea is that, like the dinosaurs who went extinct when a comet hit, software developers
+  will soon be supplanted by AI, except for the highly skilled few who, like birds (the only
+  still-living dinosaurs), survive by their ability to fly. AI may write the code, but for it to be
+  of lasting quality, someone has to read and review it. The fundamental premise of Pteron
+  is to design a language that is written by AI agents, compiled by software compilers, but
+  read by humans. The language must cater to human readability as its primary goal. If the
+  code is written by software agents, writability can be reduced to regularity. Factors like
+  being restricted to the characters on a keyboard, viewing the code as plain text (even if
+  syntax highlighted), brevity for the sake of the typist, and so on simply do not not apply
+  if the code is AI-generated.
+
+* *"PTRN"* - These are the same consonants as found in the word "pattern" (apart from the double "T").
+  Pteron will be all about patterns in multiple ways:
+
+    - Pattern matching as found in functional programming with algebraic data types,
+    - String pattern matching,
+    - String templates and string interpolation, and
+    - Recognizable standardized patterns in the layout and structure of the code
+      itself.
+
+* *"PT"* - *P*redicate *T*ypes - Pteron will also explore the idea of type declarations
+  written as predicates. This path will need much exploration, but may range from trivial
+  terminology conventions like `is(String)` to schemas inspired by [Zod](https://zod.dev/),
+  [TypeBox](https://sinclairzx81.github.io/typebox/), and the configuration language
+  [Cue](https://cuelang.org/): `is(Int32) & >0 & <2000` to full-on dependent types
+  like [Idris](https://www.idris-lang.org/) (yeah maybe someday).
+
+* *"ER"* - Whimsically, "*r*egular *e*xpressions" turned around for *e*nhanced *r*eadability.
+  Pteron will explore ideas for making regular expressions simpler and readable, and, as noted
+  above, it will emphasize human readability above other criteria in its design.
+
+* *"ON"* - Output Nominal: An aerospace engineering term—it means the system is performing
+  exactly as intended, with no deviations. [^note1]
+
+[^note1]: This last backronym and its verbatim definition were invented by Google Gemini and
+at a meta level represent that the language tools will be developed with the help of AI agents.

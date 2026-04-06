@@ -1,0 +1,25 @@
+# "Ptern"
+
+Martin Nordberg - 2026-04-04
+
+### What's with the name?
+
+"PT+ERN" is a "backandforthronym":
+
+* _Backwards_ - *(NRET+P){2}* - *N*ormal *R*egular *E*xpressions *T*ranslate *T*o *T*wo *P*roblems:
+*N*otoriously, *R*egular *E*xpressions are *T*hemselves *T*iresomely *T*erse *P*uzzles.[^joke]
+* _Forwards_ - *PT+ERN* - *P*attern *T*ext *T*ranslated *T*o *E*asily *R*eadable *N*otation.
+
+Or, if you prefer a recursive acronym:
+
+* *PT+ERN* - *P*tern's *T*ypescript *T*agged *T*emplates *E*nable *R*eading *N*aturally
+
+And note that "ptern" (we pronounce it "turn") could be an out-of-the-ordinary abbreviation
+for the word "pattern".
+
+### Enough fluff! Show me.
+
+
+[^joke]: Classic computer science joke: "I had a problem. I solved it with a regular expression.
+Now I have two problems."
+
