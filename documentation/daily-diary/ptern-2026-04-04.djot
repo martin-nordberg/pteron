@@ -23,3 +23,118 @@ for the word "pattern".
 [^joke]: Classic computer science joke: "I had a problem. I solved it with a regular expression.
 Now I have two problems."
 
+
+
+
+
+
+PATTERNS
+
+'xyz' - Literal text
+"abc" - Literal text
+`pqr` - Literal text
+'a' .. 'f' - character class range
+%L - One character from a Unicode character class or a Posix character class
+
+
+ESCAPE SEQUENCES (INSIDE LITERAL STRINGS)
+
+\a \f \n \r \t \v
+\\
+\UABCD
+\' \" \`
+
+
+OPERATORS
+
+<pattern> * 5    - fixed repetition count
+<pattern> * 1..5 - bounded repetition count
+<pattern> * 0..? - unbounded repetition count
+
+<pattern1> | <pattern2> - alternatives
+
+(<pattern>) - precedence override
+
+(<pattern>) as <name> - capturing group
+
+%L \ 'x' - character class L but excluding 'x'
+
+{<variable name>} - pattern interpolation similar to string interpolation [adds implicit surrounding ()]
+
+
+PRECEDENCE
+
+()
+{}
+\
+..
+*
+as
+<implicit concatenation>
+|
+
+
+REFERENCES
+
+https://www.regular-expressions.info/posixbrackets.html#:~:text=POSIX%20bracket%20expressions%20are%20a,start%20negates%20the%20bracket%20expression.
+
+
+EXAMPLES
+
+# Identifier (max length 32)
+(%L|'_') (%L|%N|'_')*0..31
+
+# Date formatted YYYY-MM-DD
+%Digit*4 as year '-' ('0' '1'..'9' | '1' '0'..'2') as month '-' ('0' '1'..'9' | '1'..'2' %Digit | '3' '0'..'1') as day
+
+yyyy = %Digit * 4
+mm = '0' '1'..'9' | '1' '0'..'2'
+dd = '0' '1'..'9' | '1'..'2' %Digit | '3' '0'..'1'
+{yyyy} as year '-' {mm} as month '-' {dd} as day
+
+# Double-quoted string
+'"' ((%Any \ '"' \ '\n' \ '\r') | '\\"')*0..? '"'
+
+
+
+
+
+
+
+
+TOKENS
+
+'xyz' - SingleQuotedLiteral
+"xyz" - DoubleQuotedLiteral
+`xyz` - BackTickedLiteral
+%Xyz  - Character Class
+123   - Integer
+..    - RangeOperator
+\     - SetDifferenceOperator
+{     - LeftBrace
+}     - RightBrace
+|     - AlternativeOperator
+(     - LeftParenthesis
+)     - RightParenthesis
+?     - Unbounded
+as    - AsKeyword
+abc   - Identifier
+
+
+
+
+
+
+
+PATTERN MATCHING & DECONSTRUCTION
+
+const isoDate = /
+	yyyy = %Digit * 4
+	mm = '0' '1'..'9' | '1' '0'..'2'
+	dd = '0' '1'..'9' | '1'..'2' %Digit | '3' '0'..'1'
+	{yyyy} as year '-' {mm} as month '-' {dd} as day
+/
+
+case dateStr {
+	isoDate -> echo "Year {year}; Month {month}; Day {day}"
+}
